@@ -91,10 +91,10 @@ export default function Home() {
   }, [altText]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-50 px-4 font-sans text-zinc-950 dark:bg-black dark:text-zinc-50">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-blue-50 via-white to-blue-100/80 px-4 font-sans text-zinc-950 dark:from-blue-950/40 dark:via-black dark:to-blue-900/30 dark:text-zinc-50">
       <div className="w-full max-w-lg space-y-6">
         <h1 className="text-center text-2xl font-semibold tracking-tight">
-          AltTextPro
+          Alt Text Pro —— Free AI Alt Text Generator!
         </h1>
 
         <div
@@ -132,7 +132,11 @@ export default function Home() {
             type="button"
             onClick={handleGenerate}
             disabled={!imageFile || isLoading}
-            className="rounded-lg bg-zinc-900 px-6 py-2.5 font-medium text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+            className={`rounded-lg px-6 py-2.5 font-medium text-white transition-colors ${
+              imageFile && !isLoading
+                ? "bg-blue-600 hover:bg-blue-500 dark:bg-blue-600 dark:hover:bg-blue-500"
+                : "cursor-not-allowed bg-zinc-400 opacity-60 dark:bg-zinc-600 dark:opacity-60"
+            }`}
             aria-label="生成 Alt Text"
           >
             {isLoading ? "生成中…" : "生成 Alt Text"}
