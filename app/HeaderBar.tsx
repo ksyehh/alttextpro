@@ -25,6 +25,18 @@ export function HeaderBar() {
             <span className="text-xs text-zinc-600 dark:text-zinc-300">
               已登录：{user.email}
             </span>
+            <Link
+              href="/dashboard"
+              className="rounded-lg border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+            >
+              Dashboard
+            </Link>
+            <Link
+              href="/pricing"
+              className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-950/70"
+            >
+              定价
+            </Link>
             <button
               type="button"
               onClick={handleSignOut}
@@ -38,6 +50,12 @@ export function HeaderBar() {
             <span className="text-xs text-zinc-500 dark:text-zinc-400">
               当前未登录
             </span>
+            <Link
+              href="/pricing"
+              className="rounded-lg border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+            >
+              定价
+            </Link>
             <Link
               href="/auth"
               className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-950/70"

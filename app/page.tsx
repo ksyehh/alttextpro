@@ -1,18 +1,35 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
+import Link from "next/link";
+import { useAuth } from "./AuthContext";
+
+const GUEST_TRIAL_KEY = "alttextpro_guest_trial_used";
 
 export default function Home() {
+  const { user, session } = useAuth();
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [altText, setAltText] = useState<string>("");
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
+  const [errorAction, setErrorAction] = useState<{
+    href: string;
+    label: string;
+  } | null>(null);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied">("idle");
+  const [guestTrialUsed, setGuestTrialUsed] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const used = window.localStorage.getItem(GUEST_TRIAL_KEY) === "true";
+    setGuestTrialUsed(used);
+  }, []);
 
   const handleFileChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       setErrorMessage("");
+      setErrorAction(null);
       setAltText("");
       const file = e.target.files?.[0];
       if (file && file.type.startsWith("image/")) {
@@ -28,6 +45,7 @@ export default function Home() {
     (e: React.DragEvent<HTMLDivElement>) => {
       e.preventDefault();
       setErrorMessage("");
+      setErrorAction(null);
       setAltText("");
       const file = e.dataTransfer.files[0];
       if (file && file.type.startsWith("image/")) {
@@ -46,8 +64,15 @@ export default function Home() {
   const handleGenerate = useCallback(async () => {
     if (!imageFile) return;
 
+    if (!user && guestTrialUsed) {
+      setErrorMessage("免费试用次数已用完。注册后可获得 10 点免费点数继续使用。");
+      setErrorAction({ href: "/auth", label: "去注册 / 登录" });
+      return;
+    }
+
     setIsLoading(true);
     setErrorMessage("");
+    setErrorAction(null);
 
     let errorSet = false;
 
@@ -55,20 +80,37 @@ export default function Home() {
       const formData = new FormData();
       formData.append("image", imageFile);
 
+      const headers: HeadersInit = {};
+      if (session?.access_token) {
+        headers["Authorization"] = `Bearer ${session.access_token}`;
+      }
+
       const response = await fetch("/api/generate-alt", {
         method: "POST",
         body: formData,
+        headers,
       });
 
       const data = await response.json();
 
       if (!response.ok) {
+        if (response.status === 403 && data.code === "no_credits") {
+          setErrorMessage("免费点数已用完。升级订阅或购买点数包后可继续使用。");
+          setErrorAction({ href: "/pricing", label: "查看定价" });
+          errorSet = true;
+          return;
+        }
         setErrorMessage(data.error || "生成失败，请重试");
         errorSet = true;
         return;
       }
 
       setAltText(data.altText || "");
+
+      if (!user && typeof window !== "undefined") {
+        window.localStorage.setItem(GUEST_TRIAL_KEY, "true");
+        setGuestTrialUsed(true);
+      }
     } catch {
       if (!errorSet) {
         setErrorMessage("生成失败，请重试");
@@ -76,7 +118,7 @@ export default function Home() {
     } finally {
       setIsLoading(false);
     }
-  }, [imageFile]);
+  }, [imageFile, user, guestTrialUsed, session]);
 
   const handleCopy = useCallback(async () => {
     if (!altText) return;
@@ -148,7 +190,17 @@ export default function Home() {
             className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300"
             role="alert"
           >
-            {errorMessage}
+            <div className="space-y-3">
+              <div className="text-sm">{errorMessage}</div>
+              {errorAction && (
+                <Link
+                  href={errorAction.href}
+                  className="inline-flex items-center rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-medium text-red-700 transition-colors hover:bg-red-50 dark:border-red-800 dark:bg-red-950/20 dark:text-red-200 dark:hover:bg-red-950/40"
+                >
+                  {errorAction.label}
+                </Link>
+              )}
+            </div>
           </div>
         )}
 
