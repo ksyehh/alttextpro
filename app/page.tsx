@@ -169,21 +169,19 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="flex justify-center">
-          <button
-            type="button"
-            onClick={handleGenerate}
-            disabled={!imageFile || isLoading}
-            className={`rounded-lg px-6 py-2.5 font-medium text-white transition-colors ${
-              imageFile && !isLoading
-                ? "bg-blue-600 hover:bg-blue-500 dark:bg-blue-600 dark:hover:bg-blue-500"
-                : "cursor-not-allowed bg-zinc-400 opacity-60 dark:bg-zinc-600 dark:opacity-60"
-            }`}
-            aria-label="生成 Alt Text"
-          >
-            {isLoading ? "生成中…" : "生成 Alt Text"}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={handleGenerate}
+          disabled={!imageFile || isLoading}
+          className={`w-full rounded-lg px-6 py-2.5 font-medium text-white transition-colors ${
+            imageFile && !isLoading
+              ? "bg-blue-600 hover:bg-blue-500 dark:bg-blue-600 dark:hover:bg-blue-500"
+              : "cursor-not-allowed bg-zinc-400 opacity-60 dark:bg-zinc-600 dark:opacity-60"
+          }`}
+          aria-label="生成 Alt Text"
+        >
+          {isLoading ? "生成中…" : "生成 Alt Text"}
+        </button>
 
         {errorMessage && (
           <div
@@ -205,26 +203,26 @@ export default function Home() {
         )}
 
         {altText && (
-          <div className="space-y-2">
-            <label className="block text-sm font-medium text-zinc-600 dark:text-zinc-400">
-              Alt Text
-            </label>
-            <div className="flex gap-2">
-              <textarea
-                readOnly
-                value={altText}
-                className="flex-1 rounded-lg border border-zinc-200 bg-white p-3 text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
-                rows={4}
-              />
+          <div className="w-full space-y-2">
+            <div className="flex items-center justify-between gap-3">
+              <label className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                Alt Text
+              </label>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="h-fit rounded-lg border border-zinc-200 bg-white px-4 py-2 font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="shrink-0 rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
                 aria-label="复制 Alt Text"
               >
                 {copyStatus === "copied" ? "已复制" : "复制"}
               </button>
             </div>
+            <textarea
+              readOnly
+              value={altText}
+              className="w-full rounded-lg border border-zinc-200 bg-white p-3 text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+              rows={4}
+            />
           </div>
         )}
       </div>
