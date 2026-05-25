@@ -2,6 +2,9 @@ import { getGumroadProductId, isGumroadTestAllowed } from "./subscriptionConfig"
 
 export type GumroadPingPayload = Record<string, string>;
 
+/** Gumroad url-params 透传 checkout_id 在 Ping 中的键名 */
+export const GUMROAD_URL_PARAM_CHECKOUT_ID_KEY = "url_params[checkout_id]";
+
 export async function parseGumroadPingRequest(
   request: Request
 ): Promise<GumroadPingPayload> {
@@ -30,15 +33,51 @@ export async function parseGumroadPingRequest(
 }
 
 export function extractCheckoutId(payload: GumroadPingPayload): string | null {
+  const fromUrlParams = payload[GUMROAD_URL_PARAM_CHECKOUT_ID_KEY]?.trim();
+  if (fromUrlParams) {
+    return fromUrlParams;
+  }
+
   const direct = payload.checkout_id?.trim();
   if (direct) {
     return direct;
   }
 
   for (const [key, value] of Object.entries(payload)) {
-    if (key.toLowerCase() === "checkout_id" && value.trim()) {
+    const normalized = key.toLowerCase();
+    if (
+      (normalized === "checkout_id" ||
+        normalized === "url_params[checkout_id]") &&
+      value.trim()
+    ) {
       return value.trim();
     }
+  }
+
+  return null;
+}
+
+/** 从 Gumroad API 返回的 sale 对象中提取 checkout_id（补偿查询用） */
+export function extractCheckoutIdFromSale(
+  sale: Record<string, unknown>
+): string | null {
+  const urlParams = sale.url_params;
+  if (urlParams && typeof urlParams === "object" && !Array.isArray(urlParams)) {
+    const nested = (urlParams as Record<string, unknown>).checkout_id;
+    if (typeof nested === "string" && nested.trim()) {
+      return nested.trim();
+    }
+  }
+
+  const flat = sale[GUMROAD_URL_PARAM_CHECKOUT_ID_KEY];
+  if (typeof flat === "string" && flat.trim()) {
+    return flat.trim();
+  }
+
+  const serialized = JSON.stringify(sale);
+  const match = serialized.match(/"checkout_id"\s*:\s*"([^"]+)"/);
+  if (match?.[1]?.trim()) {
+    return match[1].trim();
   }
 
   return null;

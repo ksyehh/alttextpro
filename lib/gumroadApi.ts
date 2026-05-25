@@ -2,6 +2,10 @@ import {
   getGumroadProductId,
   pendingGumroadId,
 } from "./subscriptionConfig";
+import {
+  extractCheckoutIdFromSale,
+  GUMROAD_URL_PARAM_CHECKOUT_ID_KEY,
+} from "./gumroadPing";
 import { fulfillSubscriptionFromPing } from "./subscriptionFulfill";
 import { getSupabaseAdmin } from "./supabaseAdmin";
 
@@ -11,8 +15,11 @@ function saleContainsCheckoutId(
   sale: GumroadSale,
   checkoutId: string
 ): boolean {
-  const serialized = JSON.stringify(sale);
-  return serialized.includes(checkoutId);
+  const fromSale = extractCheckoutIdFromSale(sale);
+  if (fromSale === checkoutId) {
+    return true;
+  }
+  return JSON.stringify(sale).includes(checkoutId);
 }
 
 function isSaleRefunded(sale: GumroadSale): boolean {
@@ -27,7 +34,7 @@ function buildPingPayloadFromSale(
   const email = String(sale.email ?? sale.purchase_email ?? "");
   return {
     product_id: productId,
-    checkout_id: checkoutId,
+    [GUMROAD_URL_PARAM_CHECKOUT_ID_KEY]: checkoutId,
     email,
     subscription_id: String(sale.subscription_id ?? ""),
     sale_id: String(sale.id ?? sale.sale_id ?? ""),
