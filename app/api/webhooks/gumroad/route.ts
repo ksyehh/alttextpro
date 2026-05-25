@@ -1,33 +1,27 @@
 import { NextResponse } from "next/server";
+import {
+  parseGumroadPingRequest,
+  validateGumroadPing,
+} from "../../../../lib/gumroadPing";
+import { fulfillSubscriptionFromPing } from "../../../../lib/subscriptionFulfill";
 
-/**
- * 最小 Gumroad Ping 测试接口。
- * Gumroad 以 application/x-www-form-urlencoded 发送 POST。
- */
 export async function POST(request: Request) {
   try {
-    const contentType = request.headers.get("content-type") ?? "";
-    const payload: Record<string, string> = {};
+    const payload = await parseGumroadPingRequest(request);
 
-    if (contentType.includes("application/x-www-form-urlencoded")) {
-      const formData = await request.formData();
-      formData.forEach((value, key) => {
-        payload[key] = String(value);
-      });
-    } else {
-      const body = await request.text();
-      if (body) {
-        payload._raw = body;
-      }
+    console.log("[Gumroad Ping] keys:", Object.keys(payload).join(", "));
+
+    const validation = validateGumroadPing(payload);
+    if (!validation.ok) {
+      console.log("[Gumroad Ping] skipped:", validation.reason);
+      return new NextResponse("", { status: 200 });
     }
 
-    console.log("[Gumroad Ping]", payload);
+    const result = await fulfillSubscriptionFromPing(validation.payload);
 
-    return NextResponse.json({
-      ok: true,
-      received: true,
-      fieldCount: Object.keys(payload).length,
-    });
+    console.log("[Gumroad Ping] fulfill:", result);
+
+    return new NextResponse("", { status: 200 });
   } catch (error) {
     console.error("[Gumroad Ping] error:", error);
     return NextResponse.json(

@@ -1,5 +1,17 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Gumroad 订阅（联调说明）
+
+1. 在 `.env.local` 中配置（参考 `.env.example`）：
+   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `GUMROAD_PRODUCT_ID`
+   - `GUMROAD_ACCESS_TOKEN`
+   - 本地测试购买可设 `GUMROAD_ALLOW_TEST=true`
+2. Gumroad 后台 **Settings → Ping** 填写公网可访问地址，例如：  
+   `https://<your-domain>/api/webhooks/gumroad`  
+   本地开发请用 ngrok / cloudflared 暴露 `localhost:3000`。
+3. 端到端：登录 → `/pricing` → 订阅 → 新标签完成 Gumroad 支付 → 原页自动跳转 `/dashboard`，订阅点数为 1000。
+
 ## Getting Started
 
 First, run the development server:

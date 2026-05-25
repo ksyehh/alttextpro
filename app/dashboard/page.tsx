@@ -158,8 +158,7 @@ export default function DashboardPage() {
                 <span className="font-semibold">{renderSubscriptionEnd()}</span>
               </li>
               <li className="text-xs text-zinc-500 dark:text-zinc-400">
-                包月订阅与一次性点数包的发放，将在接入 Gumroad 支付后通过
-                Webhook 自动更新此处数据。
+                包月订阅通过 Gumroad 支付成功后自动更新；一次性点数包即将上线。
               </li>
             </ul>
           )}

@@ -74,8 +74,12 @@ export function AuthForm() {
       }
     } else if (data?.user) {
       setMessage(`登录成功，当前登录：${data.user.email ?? ""}`);
-      // 跳转回首页
-      router.push("/");
+      const redirect = searchParams.get("redirect");
+      const safeRedirect =
+        redirect?.startsWith("/") && !redirect.startsWith("//")
+          ? redirect
+          : "/";
+      router.push(safeRedirect);
     }
 
     setIsSubmitting(null);
