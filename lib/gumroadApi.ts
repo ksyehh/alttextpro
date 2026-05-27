@@ -1,3 +1,5 @@
+import { getOneTimeGumroadProductId } from "./oneTimeConfig";
+import { fulfillOneTimeFromPing } from "./oneTimeFulfill";
 import {
   getGumroadProductId,
   pendingGumroadId,
@@ -116,6 +118,86 @@ export async function tryCompensateFulfill(
     const result = await fulfillSubscriptionFromPing(payload);
     if (result.ok) {
       console.log("[compensate] fulfilled checkout_id=", checkoutId);
+      return true;
+    }
+  }
+
+  return false;
+}
+
+export async function tryCompensateOneTimeFulfill(
+  checkoutId: string
+): Promise<boolean> {
+  const token = process.env.GUMROAD_ACCESS_TOKEN;
+  if (!token) {
+    console.error("[oneTimeCompensate] GUMROAD_ACCESS_TOKEN missing");
+    return false;
+  }
+
+  const admin = getSupabaseAdmin();
+  const pendingId = pendingGumroadId(checkoutId);
+
+  const { data: pending } = await admin
+    .from("one_time_purchases")
+    .select("user_id, gumroad_sale_id, created_at")
+    .eq("gumroad_sale_id", pendingId)
+    .maybeSingle();
+
+  if (!pending || !pending.gumroad_sale_id.startsWith("pending_")) {
+    return false;
+  }
+
+  const { data: authUser, error: authError } =
+    await admin.auth.admin.getUserById(pending.user_id);
+
+  if (authError || !authUser?.user?.email) {
+    console.error("[oneTimeCompensate] user lookup:", authError);
+    return false;
+  }
+
+  const productId = getOneTimeGumroadProductId();
+  const url = new URL("https://api.gumroad.com/v2/sales");
+  url.searchParams.set("access_token", token);
+  url.searchParams.set("product_id", productId);
+  url.searchParams.set("email", authUser.user.email);
+
+  const response = await fetch(url.toString(), { method: "GET" });
+  if (!response.ok) {
+    console.error("[oneTimeCompensate] Gumroad API error:", response.status);
+    return false;
+  }
+
+  const json = (await response.json()) as {
+    success?: boolean;
+    sales?: GumroadSale[];
+  };
+
+  if (!json.success || !json.sales?.length) {
+    return false;
+  }
+
+  const pendingCreated = new Date(pending.created_at).getTime();
+
+  for (const sale of json.sales) {
+    if (isSaleRefunded(sale)) {
+      continue;
+    }
+    if (!saleContainsCheckoutId(sale, checkoutId)) {
+      continue;
+    }
+
+    const saleTime = sale.created_at ?? sale.sale_timestamp;
+    if (saleTime) {
+      const saleMs = new Date(String(saleTime)).getTime();
+      if (!Number.isNaN(saleMs) && saleMs < pendingCreated - 60_000) {
+        continue;
+      }
+    }
+
+    const payload = buildPingPayloadFromSale(sale, checkoutId, productId);
+    const result = await fulfillOneTimeFromPing(payload);
+    if (result.ok) {
+      console.log("[oneTimeCompensate] fulfilled checkout_id=", checkoutId);
       return true;
     }
   }

@@ -1,3 +1,4 @@
+import { getOneTimeGumroadProductId } from "./oneTimeConfig";
 import { getGumroadProductId, isGumroadTestAllowed } from "./subscriptionConfig";
 
 export type GumroadPingPayload = Record<string, string>;
@@ -83,6 +84,16 @@ export function extractCheckoutIdFromSale(
   return null;
 }
 
+export function extractGumroadSaleId(
+  payload: GumroadPingPayload
+): string | null {
+  const saleId = payload.sale_id?.trim();
+  if (saleId) {
+    return saleId;
+  }
+  return null;
+}
+
 export function extractGumroadSubscriptionKey(
   payload: GumroadPingPayload
 ): string | null {
@@ -128,6 +139,38 @@ export function validateGumroadPing(
   const gumroadKey = extractGumroadSubscriptionKey(payload);
   if (!gumroadKey) {
     return { ok: false, reason: "missing_sale_or_subscription_id", payload };
+  }
+
+  return { ok: true, payload, checkoutId };
+}
+
+export function validateOneTimeGumroadPing(
+  payload: GumroadPingPayload
+): PingValidationResult {
+  const productId = payload.product_id?.trim();
+  const expectedProductId = getOneTimeGumroadProductId();
+
+  if (!productId || productId !== expectedProductId) {
+    return {
+      ok: false,
+      reason: "one_time_product_id_mismatch",
+      payload,
+    };
+  }
+
+  const isTest = payload.test === "true" || payload.test === "1";
+  if (isTest && !isGumroadTestAllowed()) {
+    return { ok: false, reason: "test_purchase_skipped", payload };
+  }
+
+  const checkoutId = extractCheckoutId(payload);
+  if (!checkoutId) {
+    return { ok: false, reason: "missing_checkout_id", payload };
+  }
+
+  const saleId = extractGumroadSaleId(payload);
+  if (!saleId) {
+    return { ok: false, reason: "missing_sale_id", payload };
   }
 
   return { ok: true, payload, checkoutId };

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PricingOneTimePack } from "./PricingOneTimePack";
 import { PricingSubscribe } from "./PricingSubscribe";
 
 export default function PricingPage() {
@@ -10,7 +11,7 @@ export default function PricingPage() {
         定价与付费方案
       </h1>
       <p className="text-sm text-zinc-600 dark:text-zinc-300">
-        包月订阅通过 Gumroad 安全支付，支付成功后自动发放订阅点数并更新账户。
+        包月订阅与一次性点数包均通过 Gumroad 安全支付，支付成功后自动发放点数并更新账户。
       </p>
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -26,7 +27,7 @@ export default function PricingPage() {
           <PricingSubscribe />
         </div>
 
-        <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900 opacity-75">
+        <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-700 dark:bg-zinc-900">
           <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
             一次性点数包
           </h2>
@@ -36,16 +37,7 @@ export default function PricingPage() {
             <span className="font-semibold">永久有效</span>
             ，可多次购买叠加。
           </p>
-          <p className="mt-4 text-xs text-zinc-500 dark:text-zinc-400">
-            即将上线
-          </p>
-          <button
-            type="button"
-            disabled
-            className="mt-2 inline-flex w-full cursor-not-allowed items-center justify-center rounded-lg border border-zinc-200 bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-400 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-500"
-          >
-            暂未开放
-          </button>
+          <PricingOneTimePack />
         </div>
       </div>
 
