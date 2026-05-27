@@ -36,6 +36,9 @@ export async function parseGumroadPingRequest(
 export function extractCheckoutId(payload: GumroadPingPayload): string | null {
   const fromUrlParams = payload[GUMROAD_URL_PARAM_CHECKOUT_ID_KEY]?.trim();
   if (fromUrlParams) {
+    // #region agent log
+    fetch("http://127.0.0.1:7394/ingest/e2aea78f-e39a-408c-ae70-f70a5476e6e5",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"eb1813"},body:JSON.stringify({sessionId:"eb1813",runId:"run1",hypothesisId:"H1",location:"lib/gumroadPing.ts:39",message:"checkout_id extracted from direct url_params key",data:{source:"url_params[checkout_id]"},timestamp:Date.now()})}).catch(()=>{});
+    // #endregion
     return fromUrlParams;
   }
 
@@ -51,10 +54,38 @@ export function extractCheckoutId(payload: GumroadPingPayload): string | null {
         normalized === "url_params[checkout_id]") &&
       value.trim()
     ) {
+      // #region agent log
+      fetch("http://127.0.0.1:7394/ingest/e2aea78f-e39a-408c-ae70-f70a5476e6e5",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"eb1813"},body:JSON.stringify({sessionId:"eb1813",runId:"run1",hypothesisId:"H2",location:"lib/gumroadPing.ts:56",message:"checkout_id extracted from normalized known key",data:{matchedKey:key},timestamp:Date.now()})}).catch(()=>{});
+      // #endregion
+      return value.trim();
+    }
+
+    const wrapperMatch = key.match(/^url_params\[(.+)\]$/i);
+    if (!wrapperMatch || !value.trim()) {
+      continue;
+    }
+    const innerRaw = wrapperMatch[1] ?? "";
+    let innerDecoded = innerRaw;
+    try {
+      innerDecoded = decodeURIComponent(innerRaw);
+    } catch {
+      innerDecoded = innerRaw;
+    }
+    const innerNormalized = innerDecoded.toLowerCase();
+    if (
+      innerNormalized === "checkout_id" ||
+      innerNormalized === "url_params[checkout_id]"
+    ) {
+      // #region agent log
+      fetch("http://127.0.0.1:7394/ingest/e2aea78f-e39a-408c-ae70-f70a5476e6e5",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"eb1813"},body:JSON.stringify({sessionId:"eb1813",runId:"run1",hypothesisId:"H3",location:"lib/gumroadPing.ts:77",message:"checkout_id extracted from nested/encoded url_params key",data:{matchedKey:key,decodedInnerKey:innerDecoded},timestamp:Date.now()})}).catch(()=>{});
+      // #endregion
       return value.trim();
     }
   }
 
+  // #region agent log
+  fetch("http://127.0.0.1:7394/ingest/e2aea78f-e39a-408c-ae70-f70a5476e6e5",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"eb1813"},body:JSON.stringify({sessionId:"eb1813",runId:"run1",hypothesisId:"H4",location:"lib/gumroadPing.ts:84",message:"checkout_id extraction failed",data:{keysCount:Object.keys(payload).length},timestamp:Date.now()})}).catch(()=>{});
+  // #endregion
   return null;
 }
 
