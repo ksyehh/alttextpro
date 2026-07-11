@@ -16,6 +16,7 @@
 | 角色 | Tailwind 类名 | 用途 |
 |------|--------------|------|
 | 页面背景 | `bg-zinc-50`（浅色）/ `bg-zinc-950`（深色） | 页面最底层背景色 |
+| 浅蓝色背景 | `bg-blue-50`（浅色）/ `bg-blue-950/30`（深色） | 区块交替背景，增加视觉层次 |
 | 卡片背景 | `bg-white`（浅色）/ `bg-zinc-900`（深色） | 组件容器背景，与页面背景形成层次 |
 | 边框 | `border-zinc-200`（浅色）/ `border-zinc-800`（深色） | 分隔元素、定义边界 |
 | 正文 | `text-zinc-900`（浅色）/ `text-zinc-100`（深色） | 主要内容文字，最高对比度 |
@@ -49,6 +50,7 @@
 
 | 层级 | 样式组合 | 字号 | 行高 | 用途 |
 |------|---------|------|------|------|
+| 标题 0 | `text-5xl font-bold tracking-tight` | 2.5rem | 1.2 | Hero 及重要区块主标题 |
 | 标题 1 | `text-2xl font-semibold tracking-tight` | 1.5rem | 1.25 | 页面主标题、Hero 区域 |
 | 标题 2 | `text-xl font-semibold tracking-tight` | 1.25rem | 1.3 | 区块标题、卡片标题 |
 | 标题 3 | `text-lg font-semibold` | 1.125rem | 1.4 | 子标题、表单标题 |
@@ -97,8 +99,8 @@
 
 | 场景 | Tailwind 类名 |
 |------|--------------|
-| 页面最大宽度 | `max-w-4xl mx-auto` |
-| 页面内边距 | `px-4 sm:px-6 lg:px-8` |
+| 页面最大宽度 | `max-w-6xl mx-auto` |
+| 页面内边距 | `px-2 sm:px-3 lg:px-4` |
 | 侧边栏宽度 | `w-64` |
 
 ---
