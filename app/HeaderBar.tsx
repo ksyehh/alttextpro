@@ -1,71 +1,131 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useAuth } from "./AuthContext";
+import { Button } from "@/components/ui/button";
+import { Sparkles, Menu, X } from "lucide-react";
+import { useState } from "react";
+import { cn } from "@/lib/utils";
 
 export function HeaderBar() {
   const { user, isLoading, signOut } = useAuth();
+  const pathname = usePathname();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleSignOut = async () => {
     await signOut();
+    setMobileMenuOpen(false);
   };
 
+  const navItems = user
+    ? [
+        { href: "/dashboard", label: "Dashboard" },
+        { href: "/pricing", label: "Pricing" },
+      ]
+    : [{ href: "/pricing", label: "Pricing" }];
+
   return (
-    <header className="flex items-center justify-between border-b border-zinc-200 bg-white/80 px-4 py-3 text-sm text-zinc-800 shadow-sm backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-950/80 dark:text-zinc-100">
-      <Link href="/" className="font-semibold tracking-tight">
-        Alt Text Pro
-      </Link>
-      <div className="flex items-center gap-3">
-        {isLoading ? (
-          <span className="text-xs text-zinc-500 dark:text-zinc-400">
-            正在获取登录状态…
-          </span>
-        ) : user ? (
-          <>
-            <span className="text-xs text-zinc-600 dark:text-zinc-300">
-              已登录：{user.email}
+    <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/80 py-4 text-base text-zinc-800 shadow-sm backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-950/80 dark:text-zinc-100">
+      <nav className="hidden md:flex items-center justify-between mx-auto max-w-6xl px-2 sm:px-3 lg:px-4">
+        <Link
+          href="/"
+          className="flex items-center gap-2 font-semibold text-lg tracking-tight"
+        >
+          <Sparkles className="w-6 h-6 text-blue-600" />
+          <span>AltTextPro</span>
+        </Link>
+
+        <div className="flex items-center gap-6">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                "text-zinc-600 hover:text-zinc-900 transition-colors duration-200 dark:text-zinc-400 dark:hover:text-zinc-100",
+                pathname === item.href && "text-blue-600 dark:text-blue-400"
+              )}
+            >
+              {item.label}
+            </Link>
+          ))}
+
+          {isLoading ? (
+            <span className="text-sm text-zinc-500 dark:text-zinc-400">
+              Loading...
             </span>
-            <Link
-              href="/dashboard"
-              className="rounded-lg border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
-            >
-              Dashboard
+          ) : user ? (
+            <Button variant="outline" onClick={handleSignOut}>
+              Sign Out
+            </Button>
+          ) : (
+            <Link href="/auth">
+              <Button>Log in / Sign up</Button>
             </Link>
-            <Link
-              href="/pricing"
-              className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-950/70"
-            >
-              定价
-            </Link>
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="rounded-lg border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
-            >
-              退出登录
-            </button>
-          </>
-        ) : (
-          <>
-            <span className="text-xs text-zinc-500 dark:text-zinc-400">
-              当前未登录
-            </span>
-            <Link
-              href="/pricing"
-              className="rounded-lg border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
-            >
-              定价
-            </Link>
-            <Link
-              href="/auth"
-              className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-950/70"
-            >
-              登录 / 注册
-            </Link>
-          </>
-        )}
-      </div>
+          )}
+        </div>
+      </nav>
+
+      <nav className="md:hidden flex items-center justify-between mx-auto max-w-6xl px-2 sm:px-3 lg:px-4">
+        <Link
+          href="/"
+          className="flex items-center gap-2 font-semibold text-lg tracking-tight"
+        >
+          <Sparkles className="w-6 h-6 text-blue-600" />
+          <span>AltTextPro</span>
+        </Link>
+
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="p-2 rounded-md hover:bg-zinc-100 transition-colors dark:hover:bg-zinc-800"
+        >
+          {mobileMenuOpen ? (
+            <X className="w-5 h-5" />
+          ) : (
+            <Menu className="w-5 h-5" />
+          )}
+        </button>
+      </nav>
+
+      {mobileMenuOpen && (
+        <div className="md:hidden mt-2 pb-2 border-t border-zinc-200 dark:border-zinc-800 pt-3">
+          <div className="mx-auto max-w-6xl px-2 sm:px-3 lg:px-4">
+            <div className="flex flex-col gap-3">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={cn(
+                  "px-2 py-1.5 text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 rounded-md transition-colors dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-800",
+                  pathname === item.href && "text-blue-600 dark:text-blue-400"
+                )}
+              >
+                {item.label}
+              </Link>
+            ))}
+
+            {!isLoading && (
+              <div className="flex flex-col gap-2 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+                {user ? (
+                  <Button
+                    variant="outline"
+                    onClick={handleSignOut}
+                    className="w-full"
+                  >
+                    Sign Out
+                  </Button>
+                ) : (
+                  <Link href="/auth" className="w-full">
+                    <Button className="w-full">Log in / Sign up</Button>
+                  </Link>
+                )}
+              </div>
+            )}
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
-
