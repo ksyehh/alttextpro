@@ -71,7 +71,7 @@ export default function HomeClient({
       {r.heavyJs ? <script src="/big.js" /> : null}
 
       {r.largeImage ? (
-        <img src="/big.png" width="800" height="500" alt="large demo image" />
+        <img src="/big.png" width="800" height="500" alt="Homepage hero showing a desert landscape with the AltTextPro AI caption overlay in the top-right corner." />
       ) : null}
 
       {r.noLabelInput ? <input type="text" /> : null}
