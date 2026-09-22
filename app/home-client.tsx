@@ -67,6 +67,24 @@ export default function HomeClient({
       {r.sensitiveRequest ? (
         <img src={r.sensitiveRequest} alt="analytics pixel" />
       ) : null}
+
+      {r.heavyJs ? <script src="/big.js" /> : null}
+
+      {r.largeImage ? (
+        <img src="/big.png" width="800" height="500" alt="large demo image" />
+      ) : null}
+
+      {r.noLabelInput ? <input type="text" /> : null}
+
+      {r.unreachableButton ? (
+        <button type="button" tabIndex={-1}>
+          Unreachable action
+        </button>
+      ) : null}
+
+      {r.overflowBlock ? (
+        <div style={{ width: 2000, height: 100 }} aria-hidden="true" />
+      ) : null}
     </div>
   );
 }

@@ -103,6 +103,36 @@ export const SCENARIOS: Record<ScenarioId, ScenarioConfig> = {
     description: "viewport 加 user-scalable=no",
     viewport: "user-scalable-no",
   },
+  "perf-001-slow-lcp": {
+    id: "perf-001-slow-lcp",
+    description: "首屏 LCP 延迟 >2.5s（同步阻塞主线程 3s）",
+    slowPaintMs: 3000,
+  },
+  "perf-002-heavy-js": {
+    id: "perf-002-heavy-js",
+    description: "首页加载 >1MB JS 包",
+    render: { heavyJs: true },
+  },
+  "perf-003-large-image": {
+    id: "perf-003-large-image",
+    description: "首页渲染 1 张 >500KB 的 PNG",
+    render: { largeImage: true },
+  },
+  "perf-004-no-label": {
+    id: "perf-004-no-label",
+    description: "渲染一个无 label 的表单 input",
+    render: { noLabelInput: true },
+  },
+  "perf-005-unreachable": {
+    id: "perf-005-unreachable",
+    description: "渲染一个 tabindex=-1 的按钮",
+    render: { unreachableButton: true },
+  },
+  "pe-006-overflow": {
+    id: "pe-006-overflow",
+    description: "渲染超宽元素导致移动端横向滚动",
+    render: { overflowBlock: true },
+  },
 };
 
 

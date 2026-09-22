@@ -25,7 +25,13 @@ export type ScenarioId =
   | "se-005-sensitive-url"
   | "perf-006-no-main"
   | "perf-007-no-viewport"
-  | "perf-007-user-scalable-no";
+  | "perf-007-user-scalable-no"
+  | "perf-001-slow-lcp"
+  | "perf-002-heavy-js"
+  | "perf-003-large-image"
+  | "perf-004-no-label"
+  | "perf-005-unreachable"
+  | "pe-006-overflow";
 
 export interface ScenarioConfig {
   id: ScenarioId;
@@ -65,6 +71,16 @@ export interface ScenarioConfig {
     sensitiveRequest?: string;
     /** true = 首页移除 <main> 地标（PERF-006），渲染为 <div> */
     skipMain?: boolean;
+    /** true = 加载大 JS 包（PERF-002） */
+    heavyJs?: boolean;
+    /** true = 渲染一张 >500KB 大图（PERF-003） */
+    largeImage?: boolean;
+    /** true = 渲染一个无 label 的 input（PERF-004） */
+    noLabelInput?: boolean;
+    /** true = 渲染一个 tabindex=-1 的按钮（PERF-005） */
+    unreachableButton?: boolean;
+    /** true = 渲染超宽元素导致移动端横向滚动（PE-006） */
+    overflowBlock?: boolean;
   };
   /** true = 不注入 JSON-LD（page.tsx 使用） */
   skipJsonLd?: boolean;
@@ -72,4 +88,6 @@ export interface ScenarioConfig {
   jsonLd?: "valid" | "invalid";
   /** viewport 输出：默认 / 无 / user-scalable=no（PERF-007） */
   viewport?: "default" | "none" | "user-scalable-no";
+  /** 首屏渲染前同步阻塞主线程的毫秒数（PERF-001，page.tsx 使用） */
+  slowPaintMs?: number;
 }

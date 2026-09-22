@@ -69,6 +69,13 @@ export default async function Page({ searchParams }: PageProps) {
 
   return (
     <>
+      {config.slowPaintMs ? (
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var t0=performance.now();while(performance.now()-t0<${config.slowPaintMs});})();`,
+          }}
+        />
+      ) : null}
       {jsonLdHtml && (
         <script
           type="application/ld+json"
