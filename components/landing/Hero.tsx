@@ -3,19 +3,30 @@
 import { CheckCircle } from "lucide-react";
 import { ImageUpload } from "./ImageUpload";
 
-export function Hero() {
+export function Hero({
+  hideH1 = false,
+  hideTagline = false,
+}: {
+  hideH1?: boolean;
+  hideTagline?: boolean;
+}) {
   return (
     <section className="bg-zinc-50 py-12 sm:py-20 dark:bg-zinc-950">
       <div className="mx-auto max-w-6xl px-2 sm:px-3 lg:px-4">
         <div className="grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-12">
           <div className="flex flex-col space-y-6">
             <div className="space-y-4">
-              <h1 className="text-5xl font-bold tracking-tight">
-                Alt Text Pro
-              </h1>
-              <p className="text-base font-normal leading-relaxed text-zinc-500 dark:text-zinc-400">
-                Upload any image and get accurate, SEO-friendly alt text in seconds — powered by ChatGPT, trusted by thousands of creators and teams worldwide.
-              </p>
+              {!hideH1 && (
+                <h1 className="text-5xl font-bold tracking-tight">
+                  Alt Text Pro
+                </h1>
+              )}
+              {!hideTagline && (
+                <p className="text-base font-normal leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  Generate professional alt text for your images in seconds
+                  with our AI-powered tool.
+                </p>
+              )}
             </div>
 
             <ul className="space-y-3">

@@ -27,7 +27,7 @@ export default async function Page({ searchParams }: PageProps) {
 
   return (
     <>
-      {config.render?.skipJsonLd ? null : (
+      {config.skipJsonLd ? null : (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
