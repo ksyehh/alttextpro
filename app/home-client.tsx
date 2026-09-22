@@ -13,7 +13,7 @@ import type { ScenarioConfig } from "./test-scenarios";
  *
  * 从 server 的 page.tsx 接收 `scenario` prop，按场景调整 DOM 渲染。
  * 本批次：baseline 与各场景的 DOM 通过 `config.render` 分支渲染
- * （去 H1 / 多 H1 / 无 alt 图片 / 去首段）。
+ * （去 H1 / 多 H1 / 无 alt 图片）。
  */
 export default function HomeClient({
   scenario,
@@ -33,10 +33,7 @@ export default function HomeClient({
 
   return (
     <div className="min-h-screen">
-      <Hero
-        hideH1={r.skipH1 === true}
-        hideTagline={r.skipHeroTagline === true}
-      />
+      <Hero hideH1={r.skipH1 === true} />
 
       {extraH1s.map((i) => (
         <h1 key={`extra-h1-${i}`} className="text-2xl font-semibold">

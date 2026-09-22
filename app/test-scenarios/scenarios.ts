@@ -6,7 +6,7 @@ import type { ScenarioConfig, ScenarioId } from "./index";
 export const SCENARIOS: Record<ScenarioId, ScenarioConfig> = {
   baseline: {
     id: "baseline",
-    description: "健康基线：H1 + 完整首段(≥30字符)，多数 Check 应通过",
+    description: "健康基线：H1 + 完整首段，多数 Check 应通过",
   },
   "seo-001-no-title": {
     id: "seo-001-no-title",
@@ -47,11 +47,6 @@ export const SCENARIOS: Record<ScenarioId, ScenarioConfig> = {
     id: "ss-001-no-og",
     description: "首页无 Open Graph",
     metadata: { skipOg: true },
-  },
-  "ld-001-no-tagline": {
-    id: "ld-001-no-tagline",
-    description: "移除 Hero 首段（保留 H1）",
-    render: { skipHeroTagline: true },
   },
 };
 

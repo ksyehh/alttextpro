@@ -5,10 +5,8 @@ import { ImageUpload } from "./ImageUpload";
 
 export function Hero({
   hideH1 = false,
-  hideTagline = false,
 }: {
   hideH1?: boolean;
-  hideTagline?: boolean;
 }) {
   return (
     <section className="bg-zinc-50 py-12 sm:py-20 dark:bg-zinc-950">
@@ -21,12 +19,9 @@ export function Hero({
                   Alt Text Pro
                 </h1>
               )}
-              {!hideTagline && (
-                <p className="text-base font-normal leading-relaxed text-zinc-500 dark:text-zinc-400">
-                  Generate professional alt text for your images in seconds
-                  with our AI-powered tool.
-                </p>
-              )}
+              <p className="text-base font-normal leading-relaxed text-zinc-500 dark:text-zinc-400">
+                Upload any image and get accurate, SEO-friendly alt text in seconds — powered by ChatGPT, trusted by thousands of creators and teams worldwide.
+              </p>
             </div>
 
             <ul className="space-y-3">

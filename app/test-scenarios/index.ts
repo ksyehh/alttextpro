@@ -14,8 +14,7 @@ export type ScenarioId =
   | "seo-005-multi-h1"
   | "seo-008-no-alt"
   | "seo-009-no-jsonld"
-  | "ss-001-no-og"
-  | "ld-001-no-tagline";
+  | "ss-001-no-og";
 
 export interface ScenarioConfig {
   id: ScenarioId;
@@ -39,8 +38,6 @@ export interface ScenarioConfig {
     extraH1Count?: number;
     /** 额外渲染的无 alt 图片数量 */
     addImagesWithoutAlt?: number;
-    /** true = Hero 移除首段（保留 H1） */
-    skipHeroTagline?: boolean;
   };
   /** true = 不注入 JSON-LD（page.tsx 使用） */
   skipJsonLd?: boolean;
