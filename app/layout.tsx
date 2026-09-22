@@ -2,6 +2,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "./AuthContext";
 import { HeaderBar } from "./HeaderBar";
+import { MainGate } from "./MainGate";
+import { ViewportController } from "./ViewportController";
 import { Footer } from "./Footer";
 
 /**
@@ -33,7 +35,8 @@ export default function RootLayout({
         <AuthProvider>
           <div className="flex min-h-screen flex-col bg-gradient-to-br from-blue-50 via-white to-blue-100/80 text-zinc-950 dark:from-blue-950/40 dark:via-black dark:to-blue-900/30 dark:text-zinc-50">
             <HeaderBar />
-            <main className="flex-1">{children}</main>
+            <ViewportController />
+            <MainGate>{children}</MainGate>
             <Footer />
           </div>
         </AuthProvider>

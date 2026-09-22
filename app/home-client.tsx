@@ -62,6 +62,16 @@ export default function HomeClient({
           {r.injectFakeKey}
         </div>
       ) : null}
+      {r.mixedContentImage ? (
+        <img
+          src="http://via.placeholder.com/100/0000FF/FFFFFF?text=test"
+          alt="mixed content test image"
+        />
+      ) : null}
+
+      {r.sensitiveRequest ? (
+        <img src={r.sensitiveRequest} alt="analytics pixel" />
+      ) : null}
     </div>
   );
 }

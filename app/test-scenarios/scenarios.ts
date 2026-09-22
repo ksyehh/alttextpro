@@ -83,7 +83,33 @@ export const SCENARIOS: Record<ScenarioId, ScenarioConfig> = {
     description: "页面注入 fake API key",
     render: { injectFakeKey: "sk-test1234567890abcdefghij" },
   },
+  "se-001-mixed-content": {
+    id: "se-001-mixed-content",
+    description: "首页加载 1 张 http:// 图片（mixed content）",
+    render: { mixedContentImage: true },
+  },
+  "se-005-sensitive-url": {
+    id: "se-005-sensitive-url",
+    description: "首页发起含敏感参数的请求（?email=）",
+    render: { sensitiveRequest: "/api/pixel?email=test@test.com" },
+  },
+  "perf-006-no-main": {
+    id: "perf-006-no-main",
+    description: "首页移除 <main> 地标",
+    render: { skipMain: true },
+  },
+  "perf-007-no-viewport": {
+    id: "perf-007-no-viewport",
+    description: "首页移除 viewport meta",
+    viewport: "none",
+  },
+  "perf-007-user-scalable-no": {
+    id: "perf-007-user-scalable-no",
+    description: "viewport 加 user-scalable=no",
+    viewport: "user-scalable-no",
+  },
 };
+
 
 /** 未知/缺省场景 → 回落 baseline（fixture 不外溢）。 */
 export function resolveScenario(raw?: string): ScenarioId {
