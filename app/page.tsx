@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import HomeClient from "./home-client";
 import { SCENARIOS, resolveScenario } from "./test-scenarios/scenarios";
@@ -18,6 +18,25 @@ async function resolveBaseUrl(): Promise<string> {
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
   const params = await searchParams;
   return getMetadataForScenario(resolveScenario(params.scenario), await resolveBaseUrl());
+}
+
+/**
+ * 按场景输出 viewport（PERF-007）。Next 16 支持 `generateViewport` 动态读取 searchParams。
+ * 注意：Next 恒会 seed 默认 viewport { width:device-width, initialScale:1 }，
+ * 返回空对象 {} 不会抑制 meta（merge 保留默认值），因此无缝"无 viewport"不可行。
+ * 方案：将 width/initialScale 显式覆写为 undefined，使 resolveViewportLayout 跳过
+ * 这两个 key → content 为空 → SSR 不再输出可用 viewport meta。
+ *  - perf-007-no-viewport      → 无 viewport meta（PERF-007-01 FAIL:P1）
+ *  - perf-007-user-scalable-no → width + user-scalable=no（PERF-007-03 OPTIMIZE:P2）
+ *  - 其余（含 baseline）        → 默认 width=device-width, initial-scale=1
+ */
+export async function generateViewport({ searchParams }: PageProps): Promise<Viewport> {
+  const scenario = resolveScenario((await searchParams).scenario);
+  if (scenario === "perf-007-no-viewport")
+    return { width: undefined, initialScale: undefined } as unknown as Viewport;
+  if (scenario === "perf-007-user-scalable-no")
+    return { width: "device-width", initialScale: 1, userScalable: false };
+  return { width: "device-width", initialScale: 1 };
 }
 
 /** 合法 JSON-LD（baseline 及多数场景） */

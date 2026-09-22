@@ -13,7 +13,8 @@ import type { ScenarioConfig } from "./test-scenarios";
  *
  * 从 server 的 page.tsx 接收 `scenario` prop，按场景调整 DOM 渲染。
  * 本批次：baseline 与各场景的 DOM 通过 `config.render` 分支渲染
- * （去 H1 / 多 H1 / 无 alt 图片 / 无 CTA / 注入 staging 引用 / 注入 fake key）。
+ * （去 H1 / 多 H1 / 无 alt 图片 / 无 CTA / 注入 staging 引用 / 注入 fake key /
+ *  敏感参数请求）。
  */
 export default function HomeClient({
   scenario,
@@ -61,12 +62,6 @@ export default function HomeClient({
         <div className="hidden" aria-hidden="true">
           {r.injectFakeKey}
         </div>
-      ) : null}
-      {r.mixedContentImage ? (
-        <img
-          src="http://via.placeholder.com/100/0000FF/FFFFFF?text=test"
-          alt="mixed content test image"
-        />
       ) : null}
 
       {r.sensitiveRequest ? (

@@ -22,7 +22,6 @@ export type ScenarioId =
   | "seo-009-invalid-jsonld"
   | "pa-008-staging-leak"
   | "se-004-exposed-key"
-  | "se-001-mixed-content"
   | "se-005-sensitive-url"
   | "perf-006-no-main"
   | "perf-007-no-viewport"
@@ -62,8 +61,6 @@ export interface ScenarioConfig {
     injectStagingText?: string;
     /** 注入 fake key（SE-004），含 sk- + 20 字符 */
     injectFakeKey?: string;
-    /** true = 首页渲染 1 张 http:// 图片（SE-001 mixed content） */
-    mixedContentImage?: boolean;
     /** 若设置，首页渲染一个携带敏感参数的请求 URL（SE-005），如 /api/pixel?email=... */
     sensitiveRequest?: string;
     /** true = 首页移除 <main> 地标（PERF-006），渲染为 <div> */

@@ -83,11 +83,6 @@ export const SCENARIOS: Record<ScenarioId, ScenarioConfig> = {
     description: "页面注入 fake API key",
     render: { injectFakeKey: "sk-test1234567890abcdefghij" },
   },
-  "se-001-mixed-content": {
-    id: "se-001-mixed-content",
-    description: "首页加载 1 张 http:// 图片（mixed content）",
-    render: { mixedContentImage: true },
-  },
   "se-005-sensitive-url": {
     id: "se-005-sensitive-url",
     description: "首页发起含敏感参数的请求（?email=）",
