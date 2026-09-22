@@ -48,6 +48,41 @@ export const SCENARIOS: Record<ScenarioId, ScenarioConfig> = {
     description: "首页无 Open Graph",
     metadata: { skipOg: true },
   },
+  "tl-001-no-privacy": {
+    id: "tl-001-no-privacy",
+    description: "移除 Footer 的 /privacy 链接",
+    render: { skipPrivacyLink: true },
+  },
+  "co-003-no-pricing": {
+    id: "co-003-no-pricing",
+    description: "移除导航的 /pricing 链接",
+    render: { skipPricingLink: true },
+  },
+  "co-002-no-cta": {
+    id: "co-002-no-cta",
+    description: "移除首页主 CTA 按钮",
+    render: { skipCta: true },
+  },
+  "seo-007-broken-nav": {
+    id: "seo-007-broken-nav",
+    description: "Footer 的 /about 改为 404 链接",
+    render: { brokenNavHref: "/this-page-does-not-exist-404" },
+  },
+  "seo-009-invalid-jsonld": {
+    id: "seo-009-invalid-jsonld",
+    description: "注入语法错误的 JSON-LD",
+    jsonLd: "invalid",
+  },
+  "pa-008-staging-leak": {
+    id: "pa-008-staging-leak",
+    description: "HTML 注入 staging. 引用",
+    render: { injectStagingText: "https://staging.alttextpro.com" },
+  },
+  "se-004-exposed-key": {
+    id: "se-004-exposed-key",
+    description: "页面注入 fake API key",
+    render: { injectFakeKey: "sk-test1234567890abcdefghij" },
+  },
 };
 
 /** 未知/缺省场景 → 回落 baseline（fixture 不外溢）。 */

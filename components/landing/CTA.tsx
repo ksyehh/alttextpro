@@ -1,6 +1,6 @@
 "use client";
 
-export function CTA() {
+export function CTA({ hideCta = false }: { hideCta?: boolean }) {
   const handleScroll = () => {
     const element = document.getElementById("upload");
     if (element) {
@@ -18,12 +18,14 @@ export function CTA() {
           <p className="text-base font-normal leading-relaxed text-blue-100">
             Start for free. No credit card required.
           </p>
-          <button
-            onClick={handleScroll}
-            className="rounded-lg bg-white px-8 py-4 text-base font-semibold text-blue-600 transition-colors hover:bg-blue-50"
-          >
-            Get Started Free
-          </button>
+          {!hideCta && (
+            <button
+              onClick={handleScroll}
+              className="rounded-lg bg-white px-8 py-4 text-base font-semibold text-blue-600 transition-colors hover:bg-blue-50"
+            >
+              Get Started Free
+            </button>
+          )}
         </div>
       </div>
     </section>

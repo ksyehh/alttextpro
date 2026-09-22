@@ -13,7 +13,7 @@ import type { ScenarioConfig } from "./test-scenarios";
  *
  * 从 server 的 page.tsx 接收 `scenario` prop，按场景调整 DOM 渲染。
  * 本批次：baseline 与各场景的 DOM 通过 `config.render` 分支渲染
- * （去 H1 / 多 H1 / 无 alt 图片）。
+ * （去 H1 / 多 H1 / 无 alt 图片 / 无 CTA / 注入 staging 引用 / 注入 fake key）。
  */
 export default function HomeClient({
   scenario,
@@ -49,8 +49,19 @@ export default function HomeClient({
       <CoreFeatures />
       <UserSegments />
       <UserTestimonials />
-      <CTA />
-      -
+      <CTA hideCta={r.skipCta === true} />
+
+      {r.injectStagingText ? (
+        <a href={r.injectStagingText} className="hidden" aria-hidden="true">
+          {r.injectStagingText}
+        </a>
+      ) : null}
+
+      {r.injectFakeKey ? (
+        <div className="hidden" aria-hidden="true">
+          {r.injectFakeKey}
+        </div>
+      ) : null}
     </div>
   );
 }

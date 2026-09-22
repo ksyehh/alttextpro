@@ -7,11 +7,15 @@ import { Button } from "@/components/ui/button";
 import { Sparkles, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { useScenario } from "./test-scenarios/use-scenario";
 
 export function HeaderBar() {
   const { user, isLoading, signOut } = useAuth();
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const s = useScenario();
+  const r = s.render ?? {};
+  const showPricing = r.skipPricingLink !== true;
 
   const handleSignOut = async () => {
     await signOut();
@@ -21,9 +25,11 @@ export function HeaderBar() {
   const navItems = user
     ? [
         { href: "/dashboard", label: "Dashboard" },
-        { href: "/pricing", label: "Pricing" },
+        ...(showPricing ? [{ href: "/pricing", label: "Pricing" }] : []),
       ]
-    : [{ href: "/pricing", label: "Pricing" }];
+    : showPricing
+      ? [{ href: "/pricing", label: "Pricing" }]
+      : [];
 
   return (
     <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/80 py-4 text-base text-zinc-800 shadow-sm backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-950/80 dark:text-zinc-100">

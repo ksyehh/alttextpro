@@ -14,7 +14,14 @@ export type ScenarioId =
   | "seo-005-multi-h1"
   | "seo-008-no-alt"
   | "seo-009-no-jsonld"
-  | "ss-001-no-og";
+  | "ss-001-no-og"
+  | "tl-001-no-privacy"
+  | "co-003-no-pricing"
+  | "co-002-no-cta"
+  | "seo-007-broken-nav"
+  | "seo-009-invalid-jsonld"
+  | "pa-008-staging-leak"
+  | "se-004-exposed-key";
 
 export interface ScenarioConfig {
   id: ScenarioId;
@@ -38,7 +45,21 @@ export interface ScenarioConfig {
     extraH1Count?: number;
     /** 额外渲染的无 alt 图片数量 */
     addImagesWithoutAlt?: number;
+    /** true = Footer 不渲染 /privacy 链接（TL-001） */
+    skipPrivacyLink?: boolean;
+    /** true = HeaderBar 不渲染 /pricing 链接（CO-003） */
+    skipPricingLink?: boolean;
+    /** true = 不渲染 CTA 主按钮（CO-002） */
+    skipCta?: boolean;
+    /** 若设置，Footer 的 About 链接 href 替换为该值，制造 404（SEO-007） */
+    brokenNavHref?: string;
+    /** 注入 staging 引用文本（PA-008），如 https://staging.alttextpro.com */
+    injectStagingText?: string;
+    /** 注入 fake key（SE-004），含 sk- + 20 字符 */
+    injectFakeKey?: string;
   };
   /** true = 不注入 JSON-LD（page.tsx 使用） */
   skipJsonLd?: boolean;
+  /** JSON-LD 输出形式：合法 / 非法（seo-009-invalid-jsonld） */
+  jsonLd?: "valid" | "invalid";
 }

@@ -1,6 +1,12 @@
+"use client";
+
 import Link from "next/link";
+import { useScenario } from "./test-scenarios/use-scenario";
 
 export function Footer() {
+  const s = useScenario();
+  const r = s.render ?? {};
+
   return (
     <footer className="border-t border-zinc-200 bg-white/50 py-8 dark:border-zinc-800 dark:bg-zinc-950/50">
       <div className="mx-auto max-w-6xl px-2 sm:px-3 lg:px-4">
@@ -22,17 +28,19 @@ export function Footer() {
 
           <div className="flex flex-col gap-2">
             <Link
-              href="/about"
+              href={r.brokenNavHref ?? "/about"}
               className="text-sm text-zinc-500 hover:text-zinc-900 transition-colors duration-200 dark:text-zinc-400 dark:hover:text-zinc-100"
             >
               About Us
             </Link>
-            <Link
-              href="/privacy"
-              className="text-sm text-zinc-500 hover:text-zinc-900 transition-colors duration-200 dark:text-zinc-400 dark:hover:text-zinc-100"
-            >
-              Privacy Policy
-            </Link>
+            {!r.skipPrivacyLink && (
+              <Link
+                href="/privacy"
+                className="text-sm text-zinc-500 hover:text-zinc-900 transition-colors duration-200 dark:text-zinc-400 dark:hover:text-zinc-100"
+              >
+                Privacy Policy
+              </Link>
+            )}
             <Link
               href="/terms"
               className="text-sm text-zinc-500 hover:text-zinc-900 transition-colors duration-200 dark:text-zinc-400 dark:hover:text-zinc-100"
